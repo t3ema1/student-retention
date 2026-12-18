@@ -1,0 +1,29 @@
+name: student_retention
+version: "1.0.0"
+profile: student_retention
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+# One-off checks behind numbers in reports/findings.md. They build no tables.
+analysis-paths: ["analyses"]
+
+vars:
+  # Decision D3: "active" = at least this many study days in the first N days
+  active_window_days: 14
+  active_min_days: 3
+  # Decision D2: a failed student silent for this many final days quit silently
+  silent_days: 56
+  # An assignment counts as missed this many days after its deadline
+  deadline_grace_days: 7
+
+models:
+  student_retention:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table

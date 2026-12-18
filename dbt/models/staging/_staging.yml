@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: stg_course_runs
+    description: One row per run of a course. "B" runs start in February, "J" runs in October.
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]
+      - name: start_month
+        data_tests: [not_null]
+  - name: stg_enrolments
+    description: One row per enrolment, with registration dates joined on.
+    columns:
+      - name: enrolment_id
+        data_tests: [unique, not_null]
+      - name: run_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_course_runs'), field: run_id}
+      - name: final_result
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Pass, Distinction, Fail, Withdrawn]}
+  - name: stg_assessments
+    description: One row per assessment. 11 exams have no due day in the source.
+    columns:
+      - name: assessment_id
+        data_tests: [unique, not_null]
+  - name: stg_submissions
+    description: One row per student and assessment.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [enrolment_id, assessment_id]}
+    columns:
+      - name: enrolment_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_enrolments'), field: enrolment_id}
+  - name: stg_clicks
+    description: Click rows as published. Repeats are expected and summed later.

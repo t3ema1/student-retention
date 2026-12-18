@@ -1,0 +1,46 @@
+version: 2
+models:
+  - name: dim_course_run
+    description: One row per course run, with its length and first assignment deadline.
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]
+      - name: first_due_day
+        data_tests: [not_null]
+  - name: fct_enrolment
+    description: The main table. One row per enrolment, with student details and outcome.
+    columns:
+      - name: enrolment_id
+        data_tests: [unique, not_null]
+      - name: run_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_course_run'), field: run_id}
+      - name: outcome
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Left before start, Withdrew, Quit silently, "Stayed, failed", Passed]}
+      - name: exit_day
+        description: Recorded withdrawal day, or the last day of activity for silent quitters.
+        data_tests:
+          - not_null:
+              config: {where: is_dropout}
+  - name: mart_funnel
+    description: Student counts per course run and funnel step. Each step includes only students who passed the earlier ones.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [run_id, step_number]}
+  - name: mart_weekly_retention
+    description: Students lost and remaining per course run and week.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [run_id, week_number]}
+  - name: mart_early_signs
+    description: Early warning signs per started enrolment, using only what was known on each check day.
+    columns:
+      - name: enrolment_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments: {to: ref('fct_enrolment'), field: enrolment_id}

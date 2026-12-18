@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+data/raw/
+logs/
+target/
+dbt_packages/
+# Power BI local cache
+**/.pbi/
+# Private interview practice
+notes/
+dbt/.user.yml

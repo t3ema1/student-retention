@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: raw
+    description: Open University files loaded as published, every column as text.
+    tables:
+      - name: courses
+      - name: assessments
+      - name: student_info
+      - name: student_registration
+      - name: student_assessment
+      - name: vle
+      - name: student_vle

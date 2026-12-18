@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: int_daily_activity
+    description: One row per enrolment and active day.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [enrolment_id, activity_day]}
+    columns:
+      - name: enrolment_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_enrolments'), field: enrolment_id}
+  - name: int_enrolment_activity
+    description: Activity and submissions per enrolment, from day 0 onwards.
+    columns:
+      - name: enrolment_id
+        data_tests: [unique, not_null]
+  - name: int_enrolment_outcomes
+    description: Applies decisions D1 (who started), D2 (who dropped out) and D3 (who was active).
+    columns:
+      - name: enrolment_id
+        data_tests: [unique, not_null]
+
+unit_tests:
+  - name: outcome_rules
+    description: Checks the dropout rules on made-up students whose outcome is known.
+    model: int_enrolment_outcomes
+    given:
+      - input: ref('stg_course_runs')
+        rows:
+          - {run_id: R, length_days: 260}
+      - input: ref('stg_enrolments')
+        rows:
+          - {enrolment_id: left_on_day_0, run_id: R, final_result: Withdrawn, unregistration_day: 0}
+          - {enrolment_id: withdrew_day_40, run_id: R, final_result: Withdrawn, unregistration_day: 40}
+          - {enrolment_id: withdrew_no_date, run_id: R, final_result: Withdrawn, unregistration_day: null}
+          - {enrolment_id: silent_exactly_56, run_id: R, final_result: Fail, unregistration_day: null}
+          - {enrolment_id: silent_only_55, run_id: R, final_result: Fail, unregistration_day: null}
+          - {enrolment_id: never_seen, run_id: R, final_result: Fail, unregistration_day: null}
+          - {enrolment_id: quiet_but_passed, run_id: R, final_result: Pass, unregistration_day: null}
+      - input: ref('int_enrolment_activity')
+        rows:
+          - {enrolment_id: withdrew_day_40, active_days_at_start: 3, assignments_submitted: 1, last_seen_day: 35}
+          - {enrolment_id: withdrew_no_date, active_days_at_start: 2, assignments_submitted: 0, last_seen_day: 12}
+          - {enrolment_id: silent_exactly_56, active_days_at_start: 5, assignments_submitted: 2, last_seen_day: 204}
+          - {enrolment_id: silent_only_55, active_days_at_start: 5, assignments_submitted: 2, last_seen_day: 205}
+          - {enrolment_id: quiet_but_passed, active_days_at_start: 9, assignments_submitted: 4, last_seen_day: 100}
+    expect:
+      rows:
+        - {enrolment_id: left_on_day_0, is_started: false, is_active_start: false, outcome: Left before start, is_dropout: false, exit_day: null}
+        - {enrolment_id: withdrew_day_40, is_started: true, is_active_start: true, outcome: Withdrew, is_dropout: true, exit_day: 40}
+        - {enrolment_id: withdrew_no_date, is_started: true, is_active_start: false, outcome: Withdrew, is_dropout: true, exit_day: 12}
+        - {enrolment_id: silent_exactly_56, is_started: true, is_active_start: true, outcome: Quit silently, is_dropout: true, exit_day: 204}
+        - {enrolment_id: silent_only_55, is_started: true, is_active_start: true, outcome: "Stayed, failed", is_dropout: false, exit_day: null}
+        - {enrolment_id: never_seen, is_started: true, is_active_start: false, outcome: Quit silently, is_dropout: true, exit_day: 0}
+        - {enrolment_id: quiet_but_passed, is_started: true, is_active_start: true, outcome: Passed, is_dropout: false, exit_day: null}
