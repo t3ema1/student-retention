@@ -1,0 +1,11 @@
+target,group,share_of_roster,share_of_eligible_rows,share_of_target_group,share_of_list_R,share_of_list_A,share_of_list_B
+any,Lower than A Level or no formal quals,0.3825,,0.4675,0.4927,0.4949,0.5892
+any,Most deprived fifth,0.1933,,0.2335,0.2468,0.2424,0.2954
+any,Has a disability,0.0917,,0.1169,0.1037,0.1076,0.1264
+any,Male,0.5706,,0.5946,0.6021,0.6017,0.6012
+any,Previous attempt,0.1177,,0.1703,0.2033,0.2087,0.2184
+recent,Lower than A Level or no formal quals,0.3825,0.3627,0.4377,0.3923,0.3951,0.6628
+recent,Most deprived fifth,0.1933,0.1821,0.2195,0.2158,0.2165,0.3804
+recent,Has a disability,0.0917,0.0884,0.1208,0.1055,0.1094,0.1779
+recent,Male,0.5706,0.5791,0.6088,0.5701,0.5691,0.5733
+recent,Previous attempt,0.1177,0.1024,0.1502,0.1646,0.1702,0.2282

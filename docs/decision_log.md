@@ -37,3 +37,52 @@ Reason: one login is weak evidence, and by the end of week 4 many students have 
 Not chosen: keeping it as step 2.
 Reason: 3,222 of the 15,385 students who passed (21%) were not "active" by D3, so a strict funnel would have removed them and ended at 12,155 passes.
 Effect: the funnel now ends at 15,356. The other 29 passes had no newly submitted assignment in the data.
+
+## Decided (Phase 4)
+Figures come from `src/compare_list_options.py`: built on the 2013 course runs, tested on the 2014 runs,
+weeks 2 to 25, with a list of the top 10% of each course run each week picked by a simple rule.
+
+### D5. Who is the weekly contact list for?
+**Choice: students seen in the last 14 days who show warning signs.**
+Not chosen: every student on the roster, ranked by dropout risk.
+Reason: a contact can only help a student who is still there. Of every 100 students on the list, the chosen option
+holds 31 who drop out but are still active, 11 who are already gone and 57 who stay. Ranking the whole roster holds
+16, 73 and 11: it is rarely wrong but mostly too late.
+Why it happens: after 28 or more silent days, 75% of students are never seen again
+(`dbt/analyses/return_after_silence.sql`).
+Cost: more than half the contacts go to students who would have stayed anyway.
+Limit: no contacts are recorded in the data, so we cannot tell whether contacting a silent student would bring
+them back.
+
+### D6. How does the list pick its students?
+**Choice: a simple rule. Students who missed the latest assignment come first, then the least active in the
+last 14 days.**
+Not chosen: a logistic regression on behaviour, or the same regression with personal details (education, area
+deprivation, age, gender, disability, previous attempts, credits).
+Reason: the regressions add almost nothing at the top of the list. Of every 100 listed students, 31 drop out
+while still active under the rule, 32 under the behaviour regression and 33 with personal details. The rule can
+be explained in one sentence and checked by a support manager.
+Fairness: personal details change who is listed. Students with low or no qualifications are 44% of the students
+who drop out, 39% of the rule's list and 66% of the personal-details list. For the most deprived fifth of areas
+the figures are 22%, 22% and 38%.
+Limit: across all recently seen students the regressions do rank better (AUC 0.75 and 0.76 against 0.65 for the
+rule). The gain does not show in a list of the top 5% or 10%.
+
+### D7. How many students are on the list each week?
+**Choice: 5% of each course run's roster, about 59 students a week on an average course run of 1,160.**
+Not chosen: 2% (about 24 a week) or 10% (about 117 a week).
+Reason: 5% reaches 41% of future dropouts while they are still active, and contacts 44% of all students at some
+point in the course. 2% is more accurate per contact but reaches only 23%. 10% reaches 58% but ends up
+contacting 64% of all students, and 56 of every 100 names would have stayed anyway.
+Figures come from `src/list_size_options.py`, over all 22 course runs, weeks 2 to 25.
+Limit: the right size depends on how many contacts the team can make, which the data does not show. The size is
+one setting, `list_share` in `dbt/dbt_project.yml`.
+
+### D8. What is the smallest improvement the A/B test must be able to detect?
+**Choice: 5 percentage points, a cut in dropout among listed students from 49% to 44%. This needs 3,122 students.**
+Not chosen: 10 points (772 students), 3 points (8,698) or 2 points (19,588).
+Reason: one October intake supplies enough students (4,237 were listed in October 2014). A test sized for 10
+points would probably miss a real effect of 4 or 5 points, and a useful programme could be dropped. Proving a
+2-point effect would take nearly three years.
+Settings: two equal groups, 5% significance, 80% power. Figures come from `src/ab_test_plan.py`; the plan is in
+`docs/ab_test_plan.md`.

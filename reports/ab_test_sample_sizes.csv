@@ -1,0 +1,8 @@
+scenario,baseline,cut_points,power,per_group,total,ci_half_width_points,February_intakes_needed,October_intakes_needed,full year_intakes_needed
+cut 2 points,0.4897,2,0.8,9794,19588,1.4,7,5,3
+cut 3 points,0.4897,3,0.8,4349,8698,2.1,4,3,2
+cut 5 points,0.4897,5,0.8,1561,3122,3.49,2,1,1
+cut 10 points,0.4897,10,0.8,386,772,6.97,1,1,1
+"cut 5 points, power 90%",0.4897,5,0.9,2090,4180,3.02,2,1,1
+"cut 5 points, baseline 5 points lower",0.4397,5,0.8,1523,3046,3.49,2,1,1
+"cut 5 points, baseline 5 points higher",0.5397,5,0.8,1568,3136,3.49,2,1,1

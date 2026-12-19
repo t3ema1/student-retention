@@ -15,6 +15,12 @@ vars:
   silent_days: 56
   # An assignment counts as missed this many days after its deadline
   deadline_grace_days: 7
+  # Decisions D5 and D6: the contact list holds students seen in the last N days (never seen is excluded)
+  list_seen_within_days: 14
+  # Decision D7: list size as a share of the roster of each course run and week
+  list_share: 0.05
+  # The contact list is made for check weeks 2 to this one
+  list_last_week: 25
 
 models:
   student_retention:

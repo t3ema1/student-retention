@@ -1,12 +1,14 @@
-"""Draw the Phase 3 figures from the marts tables into reports/figures.
+"""Draw the figures from the marts tables into reports/figures.
 
-Usage: python src/make_figures.py   (run src/group_effects.py first)
+Usage: python src/make_figures.py   (run src/group_effects.py and src/list_size_options.py first)
+Figure 4 reads reports/group_effects.csv and figure 7 reads reports/list_size_options.csv.
 """
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.patches import Patch
 from matplotlib.ticker import PercentFormatter
 
 from db import ROOT, connect
@@ -159,8 +161,82 @@ def early_signs() -> None:
          "Dropout rate by warning sign, among students who had not withdrawn when the sign was checked", "05_early_signs.png")
 
 
+def return_after_silence() -> None:
+    # Same buckets as dbt/analyses/return_after_silence.sql; students never seen are left out
+    d = fetch("""
+        select case when days_since_last_seen < 7 then '0–6' when days_since_last_seen < 14 then '7–13'
+                    when days_since_last_seen < 21 then '14–20' when days_since_last_seen < 28 then '21–27'
+                    else '28+' end as silent_for,
+               min(days_since_last_seen) as first_day, avg(label_seen_again::int)::float as seen_again
+        from marts.mart_weekly_signals
+        where check_week between 2 and 25 and not never_seen
+        group by 1 order by 2""")
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    fig.subplots_adjust(left=0.07, right=0.97, bottom=0.15)
+    colors = [BLUE] * (len(d) - 1) + [ORANGE]
+    ax.bar(d.silent_for, d.seen_again, color=colors, width=0.62)
+    for i, v in enumerate(d.seen_again):
+        ax.text(i, v + 0.015, f"{v:.1%}", ha="center", fontweight="bold" if i == len(d) - 1 else "normal")
+    ax.set_ylim(0, 1.1)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    ax.grid(axis="y", color=GRID, linewidth=0.8)
+    ax.set_xlabel("Days since the student was last seen")
+    ax.tick_params(axis="x", labelcolor=INK)
+    save(fig, "After four silent weeks, three in four students never come back",
+         "Share of students seen again later, by how long they had been silent. Weeks 2 to 25; never-seen students left out",
+         "06_return_after_silence.png")
+
+
+def list_sizes() -> None:
+    d = pd.read_csv(ROOT / "reports" / "list_size_options.csv").dropna(subset=["share_pct"])
+    parts = [("Dropped out later, but could still be reached", "student_weeks_Leaves later, still active", BLUE),
+             ("Dropped out, and was never seen again", "student_weeks_Already gone", ORANGE),
+             ("Would have stayed anyway", "student_weeks_Stays", GREY)]
+    left_edge, right_edge = 0.2, 0.7
+    fig, ax = plt.subplots(figsize=(9, 5.8))
+    fig.subplots_adjust(left=left_edge, right=right_edge, bottom=0.12)
+    y = range(len(d))
+    left = pd.Series(0.0, index=d.index)
+    for label, col, color in parts:
+        ax.barh(y, d[col], left=left, color=color, height=0.62, edgecolor="white", linewidth=1.2)
+        for i in d.index:
+            if d[col][i] >= 0.07:
+                ax.text(left[i] + d[col][i] / 2, i, f"{d[col][i]:.0%}", ha="center", va="center",
+                        color=INK if color == GREY else "white", fontweight="bold")
+        left += d[col]
+    for i in d.index:
+        chosen = d.share_pct[i] == 5
+        ax.text(1.05, i, f"{d.dropouts_first_listed_still_active[i]:.0%}", va="center", color=INK,
+                fontsize=13 if chosen else 12, fontweight="bold" if chosen else "normal",
+                transform=ax.get_yaxis_transform())
+    ax.set_yticks(list(y), [f"{int(p)}% of students\n{n:.0f} names a week"
+                            for p, n in zip(d.share_pct, d.students_on_list_per_run_week)])
+    for tick, p in zip(ax.get_yticklabels(), d.share_pct):
+        tick.set_color(INK)
+        tick.set_fontweight("bold" if p == 5 else "normal")
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.xaxis.set_visible(False)
+    ax.spines["bottom"].set_visible(False)
+    # A heading over each of the three columns, so the chart can be read without the report
+    heads = {"fontsize": 10.5, "fontweight": "bold", "color": INK, "va": "top"}
+    fig.text(left_edge - 0.012, 0.825, "Size of the\nweekly list", ha="right", **heads)
+    fig.text(left_edge, 0.825, "Out of every 100 names on the list", **heads)
+    fig.text(right_edge + 0.025, 0.825, "Future dropouts\nlisted in time", **heads)
+    fig.legend(handles=[Patch(color=c, label=label) for label, _, c in parts], loc="upper left",
+               bbox_to_anchor=(left_edge - 0.008, 0.795), ncols=1, frameon=False, handlelength=1.2, labelspacing=0.35,
+               handletextpad=0.6, fontsize=10)
+    fig.text(0.02, 0.025, "Future dropouts listed in time = of all students who later drop out, the share first put on the list "
+             "while still active.\nAn average course run has about 1,160 students.", fontsize=9, color=MUTED,
+             linespacing=1.4)
+    save(fig, "A bigger list finds more students who will leave, but includes more who would stay",
+         "Five possible sizes for the weekly contact list. The chosen size is in bold. All course runs, weeks 2 to 25",
+         "07_list_sizes.png", 0.645)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for draw in (funnel, weekly_loss, retention_by_course, groups, early_signs):
+    for draw in (funnel, weekly_loss, retention_by_course, groups, early_signs, return_after_silence, list_sizes):
         draw()
     print("Figures written to", OUT)

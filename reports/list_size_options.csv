@@ -1,0 +1,7 @@
+share_pct,list,students_on_list_per_run_week,new_names_per_run_week,distinct_students_listed,share_of_week2_roster,listed_who_drop_out,listed_who_drop_out_still_active_at_first_listing,dropouts_ever_listed,dropouts_first_listed_still_active,median_weeks_first_listing_to_exit,student_weeks_Stays,"student_weeks_Leaves later, still active",student_weeks_Already gone
+2.0,2%,23.714,11.911,6289,0.2236,0.6211,0.3748,0.3802,0.2294,7.0,0.3554,0.3859,0.2587
+5.0,5%,58.5398,23.2689,12286,0.4368,0.4897,0.3441,0.5857,0.4114,8.0,0.4694,0.3522,0.1784
+10.0,10%,116.589,34.25,18084,0.6429,0.4196,0.3302,0.7386,0.5812,9.0,0.5613,0.3169,0.1218
+15.0,15%,174.6629,39.0492,20618,0.733,0.3945,0.3243,0.7917,0.6508,9.0,0.6151,0.2905,0.0943
+20.0,20%,232.6553,42.0985,22228,0.7902,0.3802,0.3211,0.8227,0.6947,10.0,0.6506,0.2717,0.0778
+,all eligible,932.1818,51.7311,27314,0.9711,0.3466,0.3201,0.9214,0.851,12.0,0.8007,0.1745,0.0248

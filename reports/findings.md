@@ -79,3 +79,78 @@ Each comparison uses only students who had not withdrawn on the check day.
 Two limits for anyone acting on this:
 - The missed assignment finds only 28% of the students who go on to drop out (2,740 of 9,726).
 - It is often late: 39% of those 2,740 showed no activity after the check day.
+
+# The weekly contact list
+
+Findings 6 to 8 turn the analysis into something a support team could use: a weekly list of students to contact.
+They use every week from 2 to 25 of all 22 course runs. Choices: decisions D5 to D8 in the
+[decision log](../docs/decision_log.md).
+
+One limit applies to all three. The data records no contacts, so it shows who is at risk. It cannot show whether
+contacting them helps.
+
+## 6. After four silent weeks, most students never come back
+![Return after silence](figures/06_return_after_silence.png)
+
+| Days since the student was last seen | Seen again later | Never seen again |
+|---|---|---|
+| 0 to 6 | 98.5% | 1.5% |
+| 7 to 13 | 91.7% | 8.3% |
+| 14 to 20 | 82.6% | 17.4% |
+| 21 to 27 | 71.5% | 28.5% |
+| 28 or more | 24.7% | 75.3% |
+
+This sets who the list is for. A list ranked on the whole roster fills with students who have already gone:
+73 of every 100 names on a 10% list, in the 2014 course runs. So the list takes only students seen in the last 14 days.
+Query: [return_after_silence.sql](../dbt/analyses/return_after_silence.sql).
+
+## 7. A simple rule finds four in ten future dropouts while they are still active
+![List sizes](figures/07_list_sizes.png)
+
+The rule: among students seen in the last 14 days, take those who missed their latest assignment first, then
+those with the fewest active days in the last 14. Each week the list holds 5% of the course run's roster, about
+59 students on an average course run of 1,160.
+
+Of the 12,286 students ever listed:
+
+| When first listed | Students | Share |
+|---|---|---|
+| Will drop out, and still active | 4,227 | 34% |
+| Will drop out, and already gone | 1,790 | 15% |
+| Will stay | 6,269 | 51% |
+
+- **Reach:** 10,274 students on the week 2 roster went on to drop out. The list reaches 4,227 of them (41%)
+  while they are still active.
+- **Warning time:** half of those 4,227 leave 8 or more weeks after they are first listed.
+- **Workload:** a student stays on the list for 2.5 weeks on average, and half are first listed by week 8.
+
+The simple rule was compared with two regressions, fitted on the 2013 course runs and tested on the 2014 ones.
+Share of listed students who drop out later and are still active:
+
+| Option | 5% list | 10% list |
+|---|---|---|
+| Simple rule | 35% | 31% |
+| Regression on behaviour | 36% | 32% |
+| Regression on behaviour and personal details | 38% | 33% |
+
+The regressions gain 1 to 3 points. The one that uses personal details also changes who is listed: students with
+low qualifications are 44% of the dropouts, 39% of the rule's list and 66% of that regression's list (10% list).
+The rule was chosen because it is nearly as accurate, easy to explain to staff, and uses only what a student does.
+
+A bigger list finds more students but is less of a target list. A 10% list reaches 58% of future dropouts in
+time, yet over the whole course it contacts 64% of all students. Script:
+[list_size_options.py](../src/list_size_options.py).
+
+## 8. A test with about 3,100 students would show whether contacting helps
+Without any contact, 49% of listed students drop out. A random half would be contacted and the other half would
+not. To detect a cut from 49% to 44%, the test needs 1,561 students in each group.
+
+| Smallest cut the test can detect | Students needed |
+|---|---|
+| 10 points | 772 |
+| **5 points** | **3,122** |
+| 3 points | 8,698 |
+| 2 points | 19,588 |
+
+One October intake is enough: the October 2014 courses listed 4,237 students. Plan:
+[ab_test_plan.md](../docs/ab_test_plan.md). Script: [ab_test_plan.py](../src/ab_test_plan.py).

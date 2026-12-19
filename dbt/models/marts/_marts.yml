@@ -44,3 +44,23 @@ models:
           - not_null
           - relationships:
               arguments: {to: ref('fct_enrolment'), field: enrolment_id}
+  - name: mart_weekly_signals
+    description: One row per started enrolment and check week, with signals known before that week and label_ columns for what happened after. Feeds the weekly contact list.
+    columns:
+      - name: enrolment_id
+        data_tests: [not_null]
+      - name: check_week
+        data_tests: [not_null]
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [enrolment_id, check_week]}
+  - name: mart_contact_list
+    description: The weekly contact list (decisions D5 and D6). One row per student and week on the list, with the reasons and label_ columns for what happened after.
+    columns:
+      - name: enrolment_id
+        data_tests: [not_null]
+      - name: check_week
+        data_tests: [not_null]
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [enrolment_id, check_week]}

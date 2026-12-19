@@ -1,0 +1,79 @@
+target,option,term,odds_ratio,low,high
+any,A,Intercept,0.603,0.56,0.65
+any,A,module: BBB,1.331,1.24,1.429
+any,A,module: DDD,2.552,2.376,2.741
+any,A,module: EEE,1.6,1.479,1.731
+any,A,module: FFF,2.351,2.19,2.524
+any,A,module: GGG,0.784,0.725,0.848
+any,A,never_seen,0.981,0.909,1.059
+any,A,days_28,1.06,1.058,1.062
+any,A,active_days_last_14,0.875,0.871,0.878
+any,A,share_missed,11.77,10.668,12.986
+any,A,missed_latest,2.857,2.698,3.025
+any,A,check_week,0.903,0.901,0.905
+any,B,Intercept,0.354,0.324,0.386
+any,B,module: BBB,1.06,0.985,1.141
+any,B,module: DDD,2.213,2.058,2.38
+any,B,module: EEE,1.495,1.379,1.62
+any,B,module: FFF,1.937,1.802,2.083
+any,B,module: GGG,0.64,0.589,0.695
+any,B,highest_education: HE Qualification,1.017,0.982,1.053
+any,B,highest_education: Lower Than A Level,1.686,1.648,1.726
+any,B,highest_education: No Formal quals,2.24,2.021,2.484
+any,B,highest_education: Post Graduate Qualification,1.302,1.132,1.499
+any,B,deprivation: 0-20%,1.759,1.696,1.824
+any,B,deprivation: 20-40%,1.383,1.334,1.433
+any,B,deprivation: 40-60%,1.288,1.241,1.336
+any,B,deprivation: 60-80%,1.242,1.196,1.29
+any,B,deprivation: Unknown,0.781,0.727,0.838
+any,B,age_band: 35-55,1.014,0.989,1.039
+any,B,age_band: 55<=,0.978,0.836,1.145
+any,B,gender: M,1.037,1.009,1.066
+any,B,never_seen,0.948,0.878,1.024
+any,B,days_28,1.06,1.058,1.061
+any,B,active_days_last_14,0.876,0.872,0.88
+any,B,share_missed,11.051,10.01,12.199
+any,B,missed_latest,2.777,2.621,2.942
+any,B,check_week,0.904,0.902,0.905
+any,B,has_disability,1.183,1.141,1.226
+any,B,has_previous_attempt,1.219,1.182,1.258
+any,B,credits_per_30,1.05,1.041,1.06
+recent,A,Intercept,1.027,0.946,1.115
+recent,A,module: BBB,1.106,1.025,1.193
+recent,A,module: DDD,2.173,2.015,2.343
+recent,A,module: EEE,1.339,1.232,1.456
+recent,A,module: FFF,2.054,1.906,2.214
+recent,A,module: GGG,0.638,0.584,0.697
+recent,A,days_since_last_seen,1.043,1.039,1.047
+recent,A,active_days_last_14,0.904,0.898,0.91
+recent,A,active_rate,0.373,0.338,0.413
+recent,A,share_missed,5.008,4.366,5.744
+recent,A,missed_latest,3.098,2.887,3.326
+recent,A,check_week,0.896,0.894,0.898
+recent,B,Intercept,0.575,0.523,0.631
+recent,B,module: BBB,0.867,0.802,0.938
+recent,B,module: DDD,1.872,1.734,2.022
+recent,B,module: EEE,1.258,1.154,1.37
+recent,B,module: FFF,1.672,1.548,1.805
+recent,B,module: GGG,0.512,0.466,0.562
+recent,B,highest_education: HE Qualification,0.992,0.954,1.03
+recent,B,highest_education: Lower Than A Level,1.733,1.689,1.778
+recent,B,highest_education: No Formal quals,2.15,1.915,2.414
+recent,B,highest_education: Post Graduate Qualification,1.254,1.076,1.461
+recent,B,deprivation: 0-20%,1.855,1.782,1.931
+recent,B,deprivation: 20-40%,1.403,1.348,1.46
+recent,B,deprivation: 40-60%,1.29,1.238,1.344
+recent,B,deprivation: 60-80%,1.279,1.226,1.333
+recent,B,deprivation: Unknown,0.785,0.727,0.848
+recent,B,age_band: 35-55,1.019,0.992,1.047
+recent,B,age_band: 55<=,1.058,0.899,1.246
+recent,B,gender: M,1.035,1.004,1.066
+recent,B,days_since_last_seen,1.043,1.038,1.047
+recent,B,active_days_last_14,0.906,0.9,0.912
+recent,B,active_rate,0.362,0.327,0.4
+recent,B,share_missed,4.571,3.984,5.245
+recent,B,missed_latest,2.983,2.777,3.204
+recent,B,check_week,0.897,0.895,0.898
+recent,B,has_disability,1.276,1.227,1.327
+recent,B,has_previous_attempt,1.232,1.189,1.275
+recent,B,credits_per_30,1.062,1.052,1.073
