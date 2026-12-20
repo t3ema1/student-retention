@@ -1,0 +1,315 @@
+/// One row per student enrolment that started. Holds the student and funnel measures.
+table Enrolments
+	lineageTag: a5cefeb6-ae14-59a6-bf0b-f9152223ca35
+
+	/// Students who started the course (still enrolled after day 0).
+	measure Students = SUM(Enrolments[started])
+		formatString: #,0
+		displayFolder: 1 Students
+		lineageTag: 70528a8c-8049-5352-a45d-6e822b0ecbe4
+
+	/// Students who withdrew or quit silently.
+	measure Dropouts = SUM(Enrolments[dropped_out])
+		formatString: #,0
+		displayFolder: 1 Students
+		lineageTag: 61bd3f03-4748-570d-b963-7f9c38b99f9a
+
+	/// Share of students who dropped out.
+	measure 'Dropout rate' = DIVIDE([Dropouts], [Students])
+		formatString: 0.0%
+		displayFolder: 1 Students
+		lineageTag: 7bc3c05c-e996-5706-93ec-5d9cbffd2f7b
+
+	/// Students who formally withdrew.
+	measure Withdrawals = SUM(Enrolments[withdrew])
+		formatString: #,0
+		displayFolder: 1 Students
+		lineageTag: f607f3b3-f651-53af-a1ed-585128958c96
+
+	/// Failed students who went silent for the last weeks of the course.
+	measure 'Silent quits' = SUM(Enrolments[quit_silently])
+		formatString: #,0
+		displayFolder: 1 Students
+		lineageTag: 853e90cb-2467-5f02-b256-2f0f295f8179
+
+	/// Dropout rate of all students, ignoring any filter on the Student table. Used as the comparison line.
+	measure 'Dropout rate (all students)' = CALCULATE([Dropout rate], REMOVEFILTERS(Student))
+		formatString: 0.0%
+		displayFolder: 1 Students
+		lineageTag: b64133a1-dd4e-53fe-99b7-ec1a7ca5aa4a
+
+	/// Dropout rate of the selected group minus the rate of all students, in percentage points.
+	measure 'Gap to all students (points)' = 100 * ([Dropout rate] - [Dropout rate (all students)])
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 1 Students
+		lineageTag: 8f476e56-7d5d-5c93-bd1f-46137f3eaccb
+
+	/// Students who handed in an assignment (funnel step 2).
+	measure 'Submitted an assignment' = SUM(Enrolments[submitted_assignment])
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: 95a7f3a7-46c8-5207-ab46-1be84d13c110
+
+	/// Students who handed in an assignment and did not drop out (funnel step 3).
+	measure 'Stayed to the end' = SUM(Enrolments[stayed_to_end])
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: d0c7f034-0b3b-562e-8fca-54494482f93d
+
+	/// Students who handed in an assignment and passed (funnel step 4).
+	measure Passed = SUM(Enrolments[passed_flag])
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: de588235-6941-5ac7-a4fe-e7ea6ccff83b
+
+	/// Students reaching the funnel step in the row. Use it with the Funnel step table.
+	measure 'Students at step' = SWITCH(SELECTEDVALUE('Funnel step'[step_number]), 1, [Students], 2, [Submitted an assignment], 3, [Stayed to the end], 4, [Passed])
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: 998912cc-113e-5e23-a814-2cd15fb30f91
+
+	/// Students reaching the funnel step as a share of students who started.
+	measure 'Share of starters at step' = DIVIDE([Students at step], [Students])
+		formatString: 0.0%
+		displayFolder: 2 Funnel
+		lineageTag: d186637a-e28c-5d82-b536-8b6c6d31a210
+
+	/// One-sentence summary for the Overview page. Follows the slicers.
+	measure 'Key message: overview' = VAR r = [Dropout rate] VAR s = DIVIDE([Silent quits], [Dropouts]) VAR t = TOPN(1, ADDCOLUMNS(VALUES('Week'[Week]), "@loss", [Weekly loss rate]), [@loss], DESC, 'Week'[Week], ASC) VAR w = MAXX(t, 'Week'[Week]) VAR l = MAXX(t, [@loss]) RETURN IF(ISBLANK(r), "No students in this selection.", "About " & FORMAT(r * 10, "0") & " in 10 students who started did not finish (" & FORMAT(r, "0%") & "). " & FORMAT(s, "0%") & " of them never withdrew formally: they simply stopped taking part, so official figures miss them. " & "The heaviest losses came in " & IF(w = 0, "the first week", "week " & w) & " of the course, when " & FORMAT(l, "0.0%") & " of the remaining students left." & IF(w <= 3, " What to do: start contact in the first weeks of the course.", ""))
+		displayFolder: 5 Key messages
+		lineageTag: e41fd8ce-53ce-518c-8a19-79362b34cf9d
+
+	/// One-sentence summary and action for the risk page. Follows the slicers.
+	measure 'Key message: risk' = VAR m = CALCULATE([Dropout rate], Enrolments[First assignment] = "Missed") VAR h = CALCULATE([Dropout rate], Enrolments[First assignment] = "Handed in") RETURN IF(ISBLANK(m) || ISBLANK(h), "Not enough students in this selection.", "Students who missed the first assignment dropped out " & FORMAT(DIVIDE(m, h), "0.0") & " times as often as those who handed it in (" & FORMAT(m, "0%") & " against " & FORMAT(h, "0%") & "). What to do: contact them in the week after the deadline, whatever group they belong to.")
+		displayFolder: 5 Key messages
+		lineageTag: 99854938-0e39-535d-94dd-59928c9cf1f5
+
+	/// Subtitle of the first assignment chart: gap in dropout rate between its highest and lowest group. Follows the slicers.
+	measure 'Gap text: first assignment' = VAR g = FILTER(ADDCOLUMNS(FILTER(VALUES(Enrolments[First assignment]), Enrolments[First assignment] <> "Not checked"), "@rate", [Dropout rate]), NOT ISBLANK([@rate])) RETURN IF(COUNTROWS(g) < 2, "Not enough groups to compare.", "Gap between highest and lowest: " & FORMAT(100 * (MAXX(g, [@rate]) - MINX(g, [@rate])), "0") & " points. Early sign: missed = not handed in within 7 days of the deadline.")
+		displayFolder: 6 Gaps
+		lineageTag: da31bf6c-55de-5023-9b04-5899c2b6eddc
+
+	/// Subtitle of the education chart: gap in dropout rate between its highest and lowest group. Follows the slicers.
+	measure 'Gap text: education' = VAR g = FILTER(ADDCOLUMNS(VALUES(Student[Education]), "@rate", [Dropout rate]), NOT ISBLANK([@rate])) RETURN IF(COUNTROWS(g) < 2, "Not enough groups to compare.", "Gap between highest and lowest: " & FORMAT(100 * (MAXX(g, [@rate]) - MINX(g, [@rate])), "0") & " points.")
+		displayFolder: 6 Gaps
+		lineageTag: a417f15e-b66a-537a-ae9e-0241cecba83a
+
+	/// Subtitle of the activity at the start chart: gap in dropout rate between its highest and lowest group. Follows the slicers.
+	measure 'Gap text: activity at the start' = VAR g = FILTER(ADDCOLUMNS(FILTER(VALUES(Enrolments[Activity at start]), Enrolments[Activity at start] <> "Not checked"), "@rate", [Dropout rate]), NOT ISBLANK([@rate])) RETURN IF(COUNTROWS(g) < 2, "Not enough groups to compare.", "Gap between highest and lowest: " & FORMAT(100 * (MAXX(g, [@rate]) - MINX(g, [@rate])), "0") & " points. Early sign: low = active on fewer than 3 of the first 14 days.")
+		displayFolder: 6 Gaps
+		lineageTag: 3a294d88-7b8a-5f83-bfba-f272962bd91f
+
+	/// Subtitle of the attempt chart: gap in dropout rate between its highest and lowest group. Follows the slicers.
+	measure 'Gap text: attempt' = VAR g = FILTER(ADDCOLUMNS(VALUES(Student[Attempt]), "@rate", [Dropout rate]), NOT ISBLANK([@rate])) RETURN IF(COUNTROWS(g) < 2, "Not enough groups to compare.", "Gap between highest and lowest: " & FORMAT(100 * (MAXX(g, [@rate]) - MINX(g, [@rate])), "0") & " points. Repeating = has taken this course before.")
+		displayFolder: 6 Gaps
+		lineageTag: e31e5de6-d55d-5ce8-be5c-670b229d99d4
+
+	/// Subtitle of the age chart: gap in dropout rate between its highest and lowest group. Follows the slicers.
+	measure 'Gap text: age' = VAR g = FILTER(ADDCOLUMNS(VALUES(Student[Age band]), "@rate", [Dropout rate]), NOT ISBLANK([@rate])) RETURN IF(COUNTROWS(g) < 2, "Not enough groups to compare.", "Gap between highest and lowest: " & FORMAT(100 * (MAXX(g, [@rate]) - MINX(g, [@rate])), "0") & " points.")
+		displayFolder: 6 Gaps
+		lineageTag: 13154637-74bc-58ef-a817-eca508e772ad
+
+	/// Subtitle of the disability chart: gap in dropout rate between its highest and lowest group. Follows the slicers.
+	measure 'Gap text: disability' = VAR g = FILTER(ADDCOLUMNS(VALUES(Student[Disability]), "@rate", [Dropout rate]), NOT ISBLANK([@rate])) RETURN IF(COUNTROWS(g) < 2, "Not enough groups to compare.", "Gap between highest and lowest: " & FORMAT(100 * (MAXX(g, [@rate]) - MINX(g, [@rate])), "0") & " points.")
+		displayFolder: 6 Gaps
+		lineageTag: ace1cba9-0aef-50d9-91ba-12c2780c60f8
+
+	/// Subtitle of the gender chart: gap in dropout rate between its highest and lowest group. Follows the slicers.
+	measure 'Gap text: gender' = VAR g = FILTER(ADDCOLUMNS(VALUES(Student[Gender]), "@rate", [Dropout rate]), NOT ISBLANK([@rate])) RETURN IF(COUNTROWS(g) < 2, "Not enough groups to compare.", "Gap between highest and lowest: " & FORMAT(100 * (MAXX(g, [@rate]) - MINX(g, [@rate])), "0") & " points.")
+		displayFolder: 6 Gaps
+		lineageTag: e3d31d6d-4e78-56f1-ba9d-ad2f34f0e3dc
+
+	column enrolment_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: da3bc01c-82d5-5466-97f6-00bbfc0aa337
+		summarizeBy: none
+		sourceColumn: enrolment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_id
+		dataType: string
+		isHidden
+		lineageTag: 23d36cdf-fa5d-5ae0-8518-eec4de088cc0
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column exit_week
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e28bbf7b-03a5-5ed3-9aca-08364391b9f6
+		summarizeBy: none
+		sourceColumn: exit_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		lineageTag: ff9bb2e6-9b28-592c-b5ab-ce2f13a62456
+		summarizeBy: none
+		sourceColumn: outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column started
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c6d040a-e0f9-5296-b860-877dabdcc5b0
+		summarizeBy: sum
+		sourceColumn: started
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_at_start
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ebc41c0b-9208-5749-bc99-dbae519d8bf8
+		summarizeBy: sum
+		sourceColumn: active_at_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column submitted_assignment
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b51292fe-68b8-518a-93d6-aa96bb39ef1b
+		summarizeBy: sum
+		sourceColumn: submitted_assignment
+
+		annotation SummarizationSetBy = Automatic
+
+	column stayed_to_end
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5216891c-cbe3-5b3d-b540-bceeef7b04b2
+		summarizeBy: sum
+		sourceColumn: stayed_to_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column passed_flag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 293ca9f9-29ff-512e-9a48-f5141a5f692e
+		summarizeBy: sum
+		sourceColumn: passed
+
+		annotation SummarizationSetBy = Automatic
+
+	column dropped_out
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f8fab133-e160-5b52-9027-1654767272f9
+		summarizeBy: sum
+		sourceColumn: dropped_out
+
+		annotation SummarizationSetBy = Automatic
+
+	column withdrew
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f88715b6-dfe5-523f-aae1-151199a62f3e
+		summarizeBy: sum
+		sourceColumn: withdrew
+
+		annotation SummarizationSetBy = Automatic
+
+	column quit_silently
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 67cdec44-0db5-5c26-93ec-d71664d30708
+		summarizeBy: sum
+		sourceColumn: quit_silently
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b26e3d8-d897-50b2-9f2e-10c494371073
+		summarizeBy: sum
+		sourceColumn: active_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d3f98cb4-90a6-5484-8bf2-a4f6cb75afd2
+		summarizeBy: sum
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column assignments_submitted
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1100b846-a4ee-5fa9-afc3-102ec51b1dae
+		summarizeBy: sum
+		sourceColumn: assignments_submitted
+
+		annotation SummarizationSetBy = Automatic
+
+	column missed_first_assignment
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 150a6325-7579-5644-9b8f-e0fc4a1ba6a1
+		summarizeBy: sum
+		sourceColumn: missed_first_assignment
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_activity_at_start
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab3f0f3f-4d0c-54c6-98b9-fb553db3e840
+		summarizeBy: sum
+		sourceColumn: low_activity_at_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First assignment'
+		dataType: string
+		lineageTag: 6404a33f-8d61-573b-bce4-89f01b343ea6
+		summarizeBy: none
+		sourceColumn: first_assignment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity at start'
+		dataType: string
+		lineageTag: 015a97df-66d6-51f6-b0a4-6ae71e867b2d
+		summarizeBy: none
+		sourceColumn: activity_at_start
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Enrolments = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="reporting", Item="fct_enrolment"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

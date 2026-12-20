@@ -1,0 +1,12 @@
+/// Server that runs PostgreSQL
+expression PgServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5abd4be7-8c51-564e-9f0c-fa7f3df2568f
+
+	annotation PBI_ResultType = Text
+
+/// Database name
+expression PgDatabase = "student_retention" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6b8d3c47-1fb6-54a1-a42a-b6747cc10446
+
+	annotation PBI_ResultType = Text
+

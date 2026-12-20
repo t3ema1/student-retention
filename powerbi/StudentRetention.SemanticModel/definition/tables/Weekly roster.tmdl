@@ -1,0 +1,74 @@
+/// One row per course run and list week: roster size and eligible students. Dropout counts are known only afterwards.
+table 'Weekly roster'
+	lineageTag: efc983a5-3aa9-5a0f-a976-993ad81a46b6
+
+	column run_id
+		dataType: string
+		isHidden
+		lineageTag: afc8a431-b4f9-5a17-a066-0cb5ba5528b8
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a9f94c03-fcf1-5fa5-a890-7bb5f69d0699
+		summarizeBy: none
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column roster_size
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1813d2be-944f-512b-b74c-6215e8bac1ab
+		summarizeBy: sum
+		sourceColumn: roster_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_students
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9f01a20e-3976-5239-b3e9-0ca1f213b2cd
+		summarizeBy: sum
+		sourceColumn: eligible_students
+
+		annotation SummarizationSetBy = Automatic
+
+	column future_dropouts
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 026ddccf-785c-5f0a-b775-2f4b4a243d2c
+		summarizeBy: sum
+		sourceColumn: future_dropouts
+
+		annotation SummarizationSetBy = Automatic
+
+	column future_dropouts_still_active
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 294594ec-a8cf-5573-9529-7df8009787ff
+		summarizeBy: sum
+		sourceColumn: future_dropouts_still_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Weekly roster' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="reporting", Item="fct_weekly_roster"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

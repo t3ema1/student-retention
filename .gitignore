@@ -12,3 +12,7 @@ dbt_packages/
 # Private interview practice
 notes/
 dbt/.user.yml
+
+# Power BI local files (Power BI rewrites these)
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

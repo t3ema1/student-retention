@@ -86,3 +86,15 @@ points would probably miss a real effect of 4 or 5 points, and a useful programm
 2-point effect would take nearly three years.
 Settings: two equal groups, 5% significance, 80% power. Figures come from `src/ab_test_plan.py`; the plan is in
 `docs/ab_test_plan.md`.
+
+## Decided (Phase 5)
+
+### D9. Who is the dashboard for, and which pages does it have?
+**Choice: four pages for the head of student support. 1. Overview. 2. Who is at risk. 3. The weekly contact list. 4. Does the list work.**
+Not chosen: a management view only (funnel, retention, groups), or a working tool only (the weekly list).
+Reason: the pages tell the whole story, from the problem to the action. The management pages alone would
+repeat the charts in the findings report. The list alone would not show why it is needed.
+Changed on review: the first plan had three pages. Page 3 mixed two jobs: the list staff would act on that week, and a chart of
+what later happened to the listed students, which nobody knew that week. The look back now has its own page 4.
+Also on review: the chart of dropout by deprivation of home area was taken off page 2 to keep the page readable.
+The finding stays in `reports/findings.md`.

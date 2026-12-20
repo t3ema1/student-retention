@@ -1,0 +1,200 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "weekly_retention.weekly_withdrawal_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Weekly retention",
+			          "ConceptualProperty": "Weekly withdrawal rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Withdrew formally": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "weekly_retention.weekly_silent_quit_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Weekly retention",
+			          "ConceptualProperty": "Weekly silent quit rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Quit silently": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contact_list.list_rank": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contact list",
+			          "ConceptualProperty": "List rank"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contact_list.active_days_last_14": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contact list",
+			          "ConceptualProperty": "Active days (last 14)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days active in last 14": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contact_list.weeks_on_list": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contact list",
+			          "ConceptualProperty": "Weeks on list"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Weeks on the list": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contact_list.reachable_dropouts": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contact list",
+			          "ConceptualProperty": "Reachable dropouts"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dropped out later, but could still be reached": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contact_list.already_gone": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contact list",
+			          "ConceptualProperty": "Already gone"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dropped out, and was never seen again": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contact_list.stayed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contact list",
+			          "ConceptualProperty": "Stayed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Would have stayed anyway": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "student.student_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Student",
+			          "ConceptualProperty": "Student id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Student id": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,36 @@
+relationship 963b109b-f1b4-568b-a858-680a80ccabda
+	fromColumn: Enrolments.run_id
+	toColumn: 'Course run'.'Course run'
+
+relationship 63eac1bd-c6c2-5f62-a202-46cebebde3a5
+	fromColumn: Enrolments.enrolment_id
+	toColumn: Student.enrolment_id
+
+relationship 032bc9d6-d9b6-5e93-a4d7-3e302dc9fc26
+	fromColumn: 'Weekly retention'.run_id
+	toColumn: 'Course run'.'Course run'
+
+relationship 85136740-8009-5e39-8896-82287158842c
+	fromColumn: 'Weekly retention'.week_number
+	toColumn: Week.Week
+
+relationship 3b73e216-9b5f-5af9-ba89-17fe07bd4cb0
+	fromColumn: 'Contact list'.run_id
+	toColumn: 'Course run'.'Course run'
+
+relationship 40dfe990-c466-5f86-8616-9fea3bf4ed32
+	fromColumn: 'Contact list'.week_number
+	toColumn: Week.Week
+
+relationship c3c3b5ae-9c24-5be1-adce-12069c921513
+	fromColumn: 'Contact list'.enrolment_id
+	toColumn: Student.enrolment_id
+
+relationship 5309a4f2-c503-522a-989c-123960fb9810
+	fromColumn: 'Weekly roster'.run_id
+	toColumn: 'Course run'.'Course run'
+
+relationship e02a58d8-cd9d-520b-9328-1a9fa77eeda2
+	fromColumn: 'Weekly roster'.week_number
+	toColumn: Week.Week
+

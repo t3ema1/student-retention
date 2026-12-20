@@ -1,0 +1,257 @@
+/// One row per student and week on the weekly contact list. Outcome columns are known only afterwards. Holds the list measures.
+table 'Contact list'
+	lineageTag: e7e803f8-06cd-5037-bd67-f2f418094b52
+
+	/// Number of student-weeks on the list. A student listed in three weeks counts three times.
+	measure 'Names on list' = COUNTROWS('Contact list')
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: b4dcc574-2212-5e92-b2ae-758a8fc4d925
+
+	/// Different students who were on the list at least once.
+	measure 'Students listed' = DISTINCTCOUNT('Contact list'[enrolment_id])
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: 783d0c54-dfb5-5c70-917e-e39d26e9ccab
+
+	/// Students listed for the first time in the week.
+	measure 'New names' = SUM('Contact list'[New this week])
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: 8f7d6480-4b81-565d-b970-9e2505e2440f
+
+	/// Listed students who went on to drop out but were still active. Known only afterwards.
+	measure 'Reachable dropouts' = SUM('Contact list'[reachable_dropout])
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: 84f39449-ad58-547a-8043-b0ea210a8446
+
+	/// Listed students who dropped out and were never seen again. Known only afterwards.
+	measure 'Already gone' = SUM('Contact list'[already_gone])
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: 62f401e0-6f85-5dab-bc93-75638cd1159f
+
+	/// Listed students who did not drop out. Known only afterwards.
+	measure Stayed = SUM('Contact list'[stayed_flag])
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: 4ddcd5a0-403a-5b94-af1c-9b1a88630519
+
+	/// Share of the list that drops out later while still active. Known only afterwards.
+	measure 'Share reachable' = DIVIDE([Reachable dropouts], [Names on list])
+		formatString: 0.0%
+		displayFolder: 4 Contact list
+		lineageTag: 14418e46-a203-51b6-9536-89db53286b1c
+
+	/// Share of the list that dropped out and was never seen again. Known only afterwards.
+	measure 'Share already gone' = DIVIDE([Already gone], [Names on list])
+		formatString: 0.0%
+		displayFolder: 4 Contact list
+		lineageTag: 37ca9ede-2549-5abc-97b1-411c12ad9a56
+
+	/// Share of the list that did not drop out. Known only afterwards.
+	measure 'Share stayed' = DIVIDE([Stayed], [Names on list])
+		formatString: 0.0%
+		displayFolder: 4 Contact list
+		lineageTag: 7147febf-5ffd-543a-bdc9-71254fbc1d70
+
+	/// Students on the roster in the selected weeks and runs (one count per week).
+	measure Roster = SUM('Weekly roster'[roster_size])
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: 3bcbfe3b-ae0f-5f8b-95d5-8de11f277e38
+
+	/// Names on the list as a share of the roster.
+	measure 'List share of roster' = DIVIDE([Names on list], [Roster])
+		formatString: 0.0%
+		displayFolder: 4 Contact list
+		lineageTag: ef05ddd8-537e-5c26-aae5-2fd1bb7691e3
+
+	/// Students who dropped out and were still active in the week they were first listed. Known only afterwards.
+	measure 'Dropouts listed in time' = CALCULATE(SUM('Contact list'[reachable_dropout]), 'Contact list'[New this week] = 1, REMOVEFILTERS('Week'))
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: 6e667132-c1fa-5987-b800-59b3294bb771
+
+	/// Students on the week 2 roster who go on to drop out. Known only afterwards.
+	measure 'Future dropouts (week 2 roster)' = CALCULATE(SUM('Weekly roster'[future_dropouts]), REMOVEFILTERS('Week'), 'Week'[Week] = 2)
+		formatString: #,0
+		displayFolder: 4 Contact list
+		lineageTag: bd63d391-f64b-519e-a0f2-b264902d3a07
+
+	/// Share of future dropouts who were first listed while still active. Known only afterwards.
+	measure 'Share of dropouts listed in time' = DIVIDE([Dropouts listed in time], [Future dropouts (week 2 roster)])
+		formatString: 0.0%
+		displayFolder: 4 Contact list
+		lineageTag: bd6321fe-8ae9-5517-ad95-c79989f40ce2
+
+	/// What to do with this week's list, and what later happened to those students.
+	measure 'Key message: list' = VAR n = [Names on list] RETURN IF(ISBLANK(n), "Pick one course run and one week at the top right.", "Contact these " & FORMAT(n, "#,0") & " students, starting at the top. " & FORMAT([New names], "#,0") & " are new this week. The list is " & FORMAT([List share of roster], "0%") & " of the " & FORMAT([Roster], "#,0") & " students still enrolled.")
+		displayFolder: 5 Key messages
+		lineageTag: 6f49b771-a9e3-589f-a200-4724051cc2c6
+
+	/// Looking back: how the chosen week's list turned out, and the whole-course share listed in time.
+	measure 'Key message: trust' = VAR n = [Names on list] RETURN IF(ISBLANK(n), "Pick one course run and one week at the top right.", "Of the " & FORMAT(n, "#,0") & " students on this week's list, " & FORMAT([Reachable dropouts], "#,0") & " (" & FORMAT([Share reachable], "0%") & ") dropped out later but could still be reached that week. " & FORMAT([Already gone], "#,0") & " had already gone for good and " & FORMAT([Stayed], "#,0") & " would have stayed anyway. Over the whole course, the list named " & FORMAT([Share of dropouts listed in time], "0%") & " of all dropouts while they were still active.")
+		displayFolder: 5 Key messages
+		lineageTag: 359a90ae-5b57-56d4-b4e4-6b69181be553
+
+	column enrolment_id
+		dataType: string
+		isHidden
+		lineageTag: 201334f1-2443-5054-bd87-15862e19a8b4
+		summarizeBy: none
+		sourceColumn: enrolment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_id
+		dataType: string
+		isHidden
+		lineageTag: 4635fa93-0171-5324-8581-3d462c84f891
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 23c0cb44-4de7-5534-aca7-e5092c9302bc
+		summarizeBy: none
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'List rank'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dc65ff6-41e2-52c2-9c40-99798a99cf55
+		summarizeBy: none
+		sourceColumn: list_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: 5a50abd7-8806-567a-9f96-3d79ce9c98ee
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Active days (last 14)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c7d5bf4-ab95-57e7-af9b-dc5d8b4f2380
+		summarizeBy: none
+		sourceColumn: active_days_last_14
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days since last seen'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a951ac8-ae9c-5902-a9bb-8c23bf06918c
+		summarizeBy: none
+		sourceColumn: days_since_last_seen
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assignments missed'
+		dataType: int64
+		formatString: 0
+		lineageTag: 46a1375a-63c0-5aa3-a2f8-51b910441ae1
+		summarizeBy: none
+		sourceColumn: assignments_missed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New this week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e2c901e-cc98-54cf-b33e-c8926aae0134
+		summarizeBy: none
+		sourceColumn: is_new_this_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weeks on list'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a3baf6e-26ef-5517-b72e-204101d64f17
+		summarizeBy: none
+		sourceColumn: weeks_listed_so_far
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Later outcome'
+		dataType: string
+		lineageTag: bed76702-3770-5e4a-9d69-a07542a5516f
+		summarizeBy: none
+		sourceColumn: outcome
+		sortByColumn: outcome_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weeks to exit'
+		dataType: int64
+		formatString: 0
+		lineageTag: 16c2195c-d873-530e-84f5-4328716907ad
+		summarizeBy: none
+		sourceColumn: weeks_to_exit
+
+		annotation SummarizationSetBy = Automatic
+
+	column outcome_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 58b35bbf-542a-53e8-a41b-d4d3bcdffe2f
+		summarizeBy: none
+		sourceColumn: outcome_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column reachable_dropout
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cefa87fb-01d5-5a31-b463-7b9886e17ff6
+		summarizeBy: sum
+		sourceColumn: reachable_dropout
+
+		annotation SummarizationSetBy = Automatic
+
+	column already_gone
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f0517b60-f5d0-5303-af4a-bbdc8214c51a
+		summarizeBy: sum
+		sourceColumn: already_gone
+
+		annotation SummarizationSetBy = Automatic
+
+	column stayed_flag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e5f4d5e-bba1-5f7a-ab98-dbd5d4fce69e
+		summarizeBy: sum
+		sourceColumn: stayed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Contact list' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="reporting", Item="fct_contact_list"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

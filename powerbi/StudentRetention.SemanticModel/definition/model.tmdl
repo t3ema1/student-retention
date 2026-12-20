@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["PgServer", "PgDatabase", "Course run", "Week", "Student", "Funnel step", "Enrolments", "Weekly retention", "Contact list", "Weekly roster"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Course run'
+ref table Week
+ref table Student
+ref table 'Funnel step'
+ref table Enrolments
+ref table 'Weekly retention'
+ref table 'Contact list'
+ref table 'Weekly roster'
+
+ref cultureInfo en-US
+

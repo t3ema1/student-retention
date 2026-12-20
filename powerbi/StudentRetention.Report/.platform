@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "StudentRetention"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e2a7d9b4-1c68-4a3f-b5d0-47f3a9c8e611"
+  }
+}

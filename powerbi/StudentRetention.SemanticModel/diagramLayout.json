@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 116.85075566732971,
+            "y": -50
+          },
+          "nodeIndex": "Weekly retention",
+          "nodeLineageTag": "547fc4dd-5a1d-5807-b4b7-fad5e2c2bfb9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 692.39443636381,
+            "y": 369.36288232840116
+          },
+          "nodeIndex": "Contact list",
+          "nodeLineageTag": "e7e803f8-06cd-5037-bd67-f2f418094b52",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.26789432452472,
+            "y": 384.63636049394017
+          },
+          "nodeIndex": "Course run",
+          "nodeLineageTag": "c5544239-0dfb-5170-aaa3-54169b796c0b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 647.670627167361,
+            "y": 726.67052648669085
+          },
+          "nodeIndex": "Enrolments",
+          "nodeLineageTag": "a5cefeb6-ae14-59a6-bf0b-f9152223ca35",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1216.2620958246196,
+            "y": 474.33526324334559
+          },
+          "nodeIndex": "Funnel step",
+          "nodeLineageTag": "8b96d99d-b803-52d2-bc15-e132b1802929",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 982.26209582461922,
+            "y": 673.87982019501885
+          },
+          "nodeIndex": "Student",
+          "nodeLineageTag": "ffc982ce-9368-57d7-a4ac-15835d6e5576",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 405.7397098816034,
+            "y": 178.00836131560879
+          },
+          "nodeIndex": "Week",
+          "nodeLineageTag": "cd740832-2614-5cb8-9e21-85f96289ece3",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 445.57670271946972
+          },
+          "nodeIndex": "Weekly roster",
+          "nodeLineageTag": "efc983a5-3aa9-5a0f-a976-993ad81a46b6",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

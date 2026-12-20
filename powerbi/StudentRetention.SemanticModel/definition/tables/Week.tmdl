@@ -1,0 +1,42 @@
+/// One row per course week, from week 0 to the last week of the longest course.
+table Week
+	lineageTag: cd740832-2614-5cb8-9e21-85f96289ece3
+
+	column Week
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 72fff61b-8faf-5516-b9e4-87532c0f26fd
+		summarizeBy: none
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week label'
+		dataType: string
+		lineageTag: 3ab6b530-adf1-5358-8b01-494ef73dc735
+		summarizeBy: none
+		sourceColumn: week_label
+		sortByColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'List week'
+		dataType: boolean
+		lineageTag: a22ddfe4-2d76-5cb3-9a24-caa0bcb6f74f
+		summarizeBy: none
+		sourceColumn: is_list_week
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Week = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="reporting", Item="dim_week"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

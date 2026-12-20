@@ -1,0 +1,114 @@
+/// One row per course run and week: students who started, left that week and remained. Holds the retention measures.
+table 'Weekly retention'
+	lineageTag: 547fc4dd-5a1d-5807-b4b7-fad5e2c2bfb9
+
+	/// Students still enrolled at the end of the week.
+	measure 'Students remaining' = SUM('Weekly retention'[remaining_at_week_end])
+		formatString: #,0
+		displayFolder: 3 Retention
+		lineageTag: 1ef2f261-0fa2-570a-a17d-f03fa69e88b9
+
+	/// Students still enrolled at the end of the week, as a share of students who started.
+	measure 'Retention rate' = DIVIDE(SUM('Weekly retention'[remaining_at_week_end]), SUM('Weekly retention'[started]))
+		formatString: 0.0%
+		displayFolder: 3 Retention
+		lineageTag: cdb68087-472f-530d-812e-4371156937e1
+
+	/// Share of students still enrolled at the start of the week who withdrew that week.
+	measure 'Weekly withdrawal rate' = DIVIDE(SUM('Weekly retention'[withdrew]), SUM('Weekly retention'[remaining_at_week_start]))
+		formatString: 0.0%
+		displayFolder: 3 Retention
+		lineageTag: 273eb7c0-4e69-54a4-ad18-b02d8099ba8a
+
+	/// Share of students still enrolled at the start of the week who are dated as silent quits that week.
+	measure 'Weekly silent quit rate' = DIVIDE(SUM('Weekly retention'[quit_silently]), SUM('Weekly retention'[remaining_at_week_start]))
+		formatString: 0.0%
+		displayFolder: 3 Retention
+		lineageTag: 9b4c6306-d002-514c-80b9-28fe3b0a0b2a
+
+	/// Share of students still enrolled at the start of the week who left that week, by either route.
+	measure 'Weekly loss rate' = [Weekly withdrawal rate] + [Weekly silent quit rate]
+		formatString: 0.0%
+		displayFolder: 3 Retention
+		lineageTag: 8c9e2fd1-2ef0-5beb-904d-69e6556eaa88
+
+	column run_id
+		dataType: string
+		isHidden
+		lineageTag: 96e21d64-a361-5097-82a8-2dfab0bc8f5b
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7bbe42e4-45bb-55fd-985a-f95de12de0a6
+		summarizeBy: none
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column started
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7da7a2e3-4b4b-5082-a110-9bd1c3ad59a3
+		summarizeBy: sum
+		sourceColumn: started
+
+		annotation SummarizationSetBy = Automatic
+
+	column withdrew
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a3e8760-fe13-53ce-8369-2e08561aa0b4
+		summarizeBy: sum
+		sourceColumn: withdrew
+
+		annotation SummarizationSetBy = Automatic
+
+	column quit_silently
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0abc061d-5020-5a72-b30c-48a0e155da78
+		summarizeBy: sum
+		sourceColumn: quit_silently
+
+		annotation SummarizationSetBy = Automatic
+
+	column remaining_at_week_end
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bca22d18-7455-5bed-a40f-a6c71b00a0a7
+		summarizeBy: sum
+		sourceColumn: remaining_at_week_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column remaining_at_week_start
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 84aa0574-cea4-52ee-a64b-4fa553b2c47c
+		summarizeBy: sum
+		sourceColumn: remaining_at_week_start
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Weekly retention' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="reporting", Item="fct_weekly_retention"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

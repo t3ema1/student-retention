@@ -1,0 +1,106 @@
+/// One row per course run (course and start month). Use it to slice by course and intake.
+table 'Course run'
+	lineageTag: c5544239-0dfb-5170-aaa3-54169b796c0b
+
+	column Course
+		dataType: string
+		lineageTag: 2a75eb5d-eccc-5df4-bb96-1c29c3d8bdb4
+		summarizeBy: none
+		sourceColumn: module
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Course run'
+		dataType: string
+		isKey
+		lineageTag: ab40c0d4-dc5c-54e7-a87b-3c497b6dc6f8
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 71a06a44-076d-52aa-aea3-84e5e1d58e32
+		summarizeBy: none
+		sourceColumn: start_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start month'
+		dataType: string
+		lineageTag: 34dd9606-5e4e-5994-8cbc-dfcd233ef871
+		summarizeBy: none
+		sourceColumn: start_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intake
+		dataType: string
+		lineageTag: 21e15b31-7ac6-5ab4-8451-c6e717543af8
+		summarizeBy: none
+		sourceColumn: intake
+		sortByColumn: intake_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Length (weeks)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fa07cfa-84e5-5a8c-b728-6ceb2cf1ac78
+		summarizeBy: none
+		sourceColumn: length_weeks
+
+		annotation SummarizationSetBy = Automatic
+
+	column intake_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c81a3fc7-42ce-537a-a705-403989c36379
+		summarizeBy: none
+		sourceColumn: intake_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column students_started
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae2479b8-1d30-5b67-97f4-573e825c194a
+		summarizeBy: sum
+		sourceColumn: students_started
+
+		annotation SummarizationSetBy = Automatic
+
+	column presentation
+		dataType: string
+		isHidden
+		lineageTag: 3fa44093-8a7a-561f-8667-80f1ddab3b79
+		summarizeBy: none
+		sourceColumn: presentation
+
+		annotation SummarizationSetBy = Automatic
+
+	column length_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0e42afc-53a5-55da-90a8-ecc9a14c5fae
+		summarizeBy: sum
+		sourceColumn: length_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Course run' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="reporting", Item="dim_course_run"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

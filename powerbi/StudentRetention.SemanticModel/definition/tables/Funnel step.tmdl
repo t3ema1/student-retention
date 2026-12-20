@@ -1,0 +1,35 @@
+/// The four funnel steps. Not related to any table on purpose: the Students at step measure reads the selected step.
+table 'Funnel step'
+	lineageTag: 8b96d99d-b803-52d2-bc15-e132b1802929
+
+	column step_number
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 439f2c32-35f1-51ec-9d51-0590d2b3f40e
+		summarizeBy: none
+		sourceColumn: step_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Step
+		dataType: string
+		lineageTag: 2f417171-8c56-5eaa-bcf8-ba21c1cd6a23
+		summarizeBy: none
+		sourceColumn: step_name
+		sortByColumn: step_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Funnel step' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="reporting", Item="dim_funnel_step"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

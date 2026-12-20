@@ -1,0 +1,276 @@
+version: 2
+models:
+  - name: rpt_dim_course_run
+    description: One row per course run (table reporting.dim_course_run), with its intake and how many students started.
+    columns:
+      - name: run_id
+        description: Course and presentation, for example AAA-2013J. The key.
+        data_tests: [unique, not_null]
+      - name: module
+        description: Course code (anonymised).
+      - name: presentation
+        description: Presentation code, such as 2013J.
+      - name: start_year
+        description: Year the run started.
+      - name: start_month
+        description: Month the run started (February or October).
+      - name: intake
+        description: Start month and year as text, for example October 2014.
+        data_tests: [not_null]
+      - name: intake_sort
+        description: Year and month as a number, for example 201410, to sort intakes in time order.
+        data_tests: [not_null]
+      - name: length_days
+        description: Length of the run in days.
+      - name: length_weeks
+        description: Length of the run in whole weeks.
+      - name: students_started
+        description: Enrolments that were still enrolled after day 0.
+  - name: rpt_dim_week
+    description: One row per course week (table reporting.dim_week).
+    columns:
+      - name: week_number
+        description: Weeks since the course started. The key.
+        data_tests: [unique, not_null]
+      - name: week_label
+        description: Week number as text, for example Week 0.
+      - name: is_list_week
+        description: True for the weeks that have a contact list.
+  - name: rpt_dim_funnel_step
+    description: One row per funnel step (table reporting.dim_funnel_step). Not related to a fact table on purpose.
+    columns:
+      - name: step_number
+        description: Step order, 1 to 4. The key.
+        data_tests: [unique, not_null]
+      - name: step_name
+        description: Step name, as in mart_funnel.
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments: {values: [Started the course, Submitted an assignment, Stayed to the end, Passed]}
+  - name: rpt_dim_student
+    description: One row per started enrolment (table reporting.dim_student), with labels and sort columns.
+    columns:
+      - name: enrolment_id
+        description: Student on one run of one course. The key.
+        data_tests: [unique, not_null]
+      - name: student_id
+        description: Student number. A student can have several enrolments.
+      - name: gender
+        description: Men or Women.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Men, Women]}
+      - name: age_band
+        description: Age group in plain words (source bands 0-35, 35-55, 55<=).
+      - name: age_band_sort
+        description: Sort order of the age group.
+      - name: region
+        description: UK region.
+      - name: education
+        description: Highest education before the course.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [No formal qualifications, Below A level, A level or equivalent, Higher education qualification, Postgraduate qualification]}
+      - name: education_sort
+        description: Sort order of education, lowest first.
+      - name: deprivation_band
+        description: Area deprivation in tenths. 0-10% is the most deprived.
+      - name: deprivation_sort
+        description: Sort order of the deprivation band, 11 for Unknown.
+      - name: deprivation_group
+        description: Most deprived fifth, other areas, or unknown.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Most deprived fifth, Other areas, Unknown]}
+      - name: disability
+        description: Whether the student declared a disability.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Declared a disability, No disability declared]}
+      - name: attempt
+        description: First attempt, or repeating the course.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [First attempt, Repeating]}
+      - name: credits_band
+        description: Credits studied, in three bands.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Up to 60 credits, 61 to 120, More than 120]}
+      - name: credits_band_sort
+        description: Sort order of the credits band.
+  - name: rpt_fct_enrolment
+    description: One row per started enrolment (table reporting.fct_enrolment). The 0/1 columns can be summed.
+    columns:
+      - name: enrolment_id
+        description: Key, also the key to dim_student.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_student'), field: enrolment_id}
+      - name: run_id
+        description: Course run.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_course_run'), field: run_id}
+      - name: exit_week
+        description: Week the student left, empty if the student did not drop out.
+        data_tests:
+          - relationships:
+              arguments: {to: ref('rpt_dim_week'), field: week_number}
+              config: {where: exit_week is not null}
+      - name: outcome
+        description: How the enrolment ended.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Withdrew, Quit silently, "Stayed, failed", Passed]}
+      - name: started
+        description: Always 1.
+      - name: active_at_start
+        description: 1 if active on 3 or more of the first 14 days.
+      - name: submitted_assignment
+        description: 1 if the student handed in an assignment.
+      - name: stayed_to_end
+        description: 1 if the student handed in an assignment and did not drop out (funnel step 3).
+      - name: passed
+        description: 1 if the student handed in an assignment and passed (funnel step 4).
+      - name: dropped_out
+        description: 1 if the student withdrew or quit silently.
+      - name: withdrew
+        description: 1 if the student formally withdrew.
+      - name: quit_silently
+        description: 1 if a failed student went silent for the last weeks.
+      - name: active_days
+        description: Days with clicks from day 0.
+      - name: clicks
+        description: Total clicks.
+      - name: assignments_submitted
+        description: Assignments handed in (not banked, not exams).
+      - name: missed_first_assignment
+        description: 1 if the first assignment was not handed in on time. Empty if the student had already withdrawn.
+      - name: low_activity_at_start
+        description: 1 if active on fewer than 3 of the first 14 days. Empty if the student had already withdrawn.
+      - name: first_assignment
+        description: Missed, Handed in, or Not checked (the student had withdrawn before the check).
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Missed, Handed in, Not checked]}
+      - name: activity_at_start
+        description: Low activity, Active, or Not checked (the student had withdrawn before the check).
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Low activity, Active, Not checked]}
+  - name: rpt_fct_weekly_retention
+    description: One row per course run and week (table reporting.fct_weekly_retention), with students lost and remaining.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [run_id, week_number]}
+    columns:
+      - name: run_id
+        description: Course run.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_course_run'), field: run_id}
+      - name: week_number
+        description: Course week.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_week'), field: week_number}
+      - name: started
+        description: Students who started the run.
+      - name: withdrew
+        description: Students who formally withdrew that week.
+      - name: quit_silently
+        description: Students dated as quitting silently that week.
+      - name: remaining_at_week_end
+        description: Students still enrolled at the end of the week.
+      - name: remaining_at_week_start
+        description: Students still enrolled at the start of the week.
+  - name: rpt_fct_contact_list
+    description: One row per student and week on the contact list (table reporting.fct_contact_list). Outcome columns are hindsight labels, not known in the list week.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [enrolment_id, week_number]}
+    columns:
+      - name: enrolment_id
+        description: Student on one run of one course.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_student'), field: enrolment_id}
+      - name: run_id
+        description: Course run.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_course_run'), field: run_id}
+      - name: week_number
+        description: Week of the list.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_week'), field: week_number}
+      - name: list_rank
+        description: 1 = contact first.
+      - name: reason
+        description: Why the student is on the list.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Missed the latest assignment, Low activity]}
+      - name: active_days_last_14
+        description: Days with clicks in the 14 days before the list week.
+      - name: days_since_last_seen
+        description: Days since the last click or submission.
+      - name: assignments_missed
+        description: Assignments past their deadline plus grace period and not handed in.
+      - name: is_new_this_week
+        description: 1 if this is the first week the student is listed.
+      - name: weeks_listed_so_far
+        description: Number of lists the student has been on, including this one.
+      - name: outcome
+        description: Hindsight outcome of the student.
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["Dropped out later, could still be reached", "Dropped out, never seen again", Stayed]}
+      - name: outcome_sort
+        description: Sort order of the outcome.
+      - name: reachable_dropout
+        description: 1 if the student dropped out later but was still active.
+      - name: already_gone
+        description: 1 if the student dropped out and was never seen again.
+      - name: stayed
+        description: 1 if the student did not drop out.
+      - name: weeks_to_exit
+        description: Weeks from the list week to the exit, for dropouts.
+  - name: rpt_fct_weekly_roster
+    description: One row per course run and list week (table reporting.fct_weekly_roster), with the roster and hindsight dropout counts.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [run_id, week_number]}
+    columns:
+      - name: run_id
+        description: Course run.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_course_run'), field: run_id}
+      - name: week_number
+        description: Week of the list.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('rpt_dim_week'), field: week_number}
+      - name: roster_size
+        description: Students on the roster that week.
+      - name: eligible_students
+        description: Students seen in the last 14 days.
+      - name: future_dropouts
+        description: Roster students who go on to drop out (hindsight).
+      - name: future_dropouts_still_active
+        description: Roster students who drop out later but are still active (hindsight).
