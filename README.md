@@ -110,6 +110,8 @@ Other scripts: `src/profile_raw.py` and `src/decision_options.py` (take `data/ra
 
 ## Data and licence
 
+The code is under the MIT licence, see [LICENSE](LICENSE).
+
 The data is the Open University Learning Analytics Dataset, licensed CC BY 4.0. It is downloaded by `src/download_data.py` and is not stored in this repository.
 
 Kuzilek, J., Hlosta, M., Zdrahal, Z. (2017). Open University Learning Analytics dataset. Scientific Data 4, 170171. doi:10.1038/sdata.2017.171
