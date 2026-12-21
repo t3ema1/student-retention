@@ -8,5 +8,4 @@ sqlalchemy==2.1.10
 psycopg[binary]==3.3.10
 python-dotenv==1.2.4
 requests==2.34.2
-pytest==9.2.0
 ruff==0.17.7

@@ -1,12 +1,24 @@
-# Student retention: who drops out, and who should support staff call this week?
+# Student Retention and a Weekly Contact List
 
-This project asks when students drop out of online university courses, and whether a short weekly call list can reach them in time. It uses the Open University Learning Analytics Dataset (32,593 course enrolments, 22 course runs), PostgreSQL, dbt, Python and Power BI.
+**Which online students are about to drop out, and who should the support team call this week?** I used 32,593 course
+enrolments and 10.7 million click records from the Open University to find out when students leave and which warning
+signs come first.
+
+**The answer: 4 in 10 students who start do not finish, and a missed first assignment is the clearest warning.** 84% of
+the students who missed it dropped out, against 29% of the others. A weekly list of the 5% of students with the strongest
+warning signs names 41% of future dropouts while they can still be reached. I recommend contacting students in the week
+after a missed first assignment, and testing the calls on one intake before rolling them out.
+
+📄 [Full findings](reports/findings.md) · 🧭 [Decision log](docs/decision_log.md) · 🧪 [A/B test plan](docs/ab_test_plan.md)
 
 ![checks](https://github.com/t3ema1/student-retention/actions/workflows/checks.yml/badge.svg)
 
-## What I found
+![Dashboard overview: 39.5% of the students who started dropped out](reports/dashboard/1_overview.png)
 
-The question: how many students leave, when do they leave, and can support staff reach them before they go?
+*The data is real and anonymised: Open University, 22 course runs in 2013 and 2014. No calls were actually made.
+Built with PostgreSQL, dbt, Python and Power BI.*
+
+## What I found
 
 1. **Four in ten students drop out.** Of the 29,496 students who started a course, 11,642 (39.5%) did not finish.
 2. **Many leave without saying so.** 4,575 of them never withdrew formally. They just stopped taking part, so the official withdrawal figures miss them.
@@ -18,12 +30,20 @@ The question: how many students leave, when do they leave, and can support staff
 
 Full write-up with charts: [reports/findings.md](reports/findings.md).
 
+## What I recommend
+
+| | Why |
+|---|---|
+| **Contact students in the week after a missed first assignment** | 84% of them drop out, against 29% of the others. It is the strongest early sign |
+| **Do not wait for silence** | After four inactive weeks, 75% of students never return |
+| **Give the support team the weekly list, sized to the calls it can make** | At 5% it is about 59 names a week per course run, and it names 41% of future dropouts while they are still active |
+| **Test the calls before rolling them out** | The data has no record of calls, so their effect is unknown. One October intake (3,122 students) is enough to detect a fall in dropout from 49% to 44% |
+
 ## The dashboard
 
 The Power BI project is in [powerbi/](powerbi/). Open `powerbi/StudentRetention.pbip` with Power BI Desktop. It reads the `reporting` schema in PostgreSQL.
 
-**1. Overview.** How many students are lost, and where?
-![Overview](reports/dashboard/1_overview.png)
+Page 1, the overview, is at the top of this page.
 
 **2. Who is at risk.** Which groups and early signs go with dropout?
 ![Who is at risk](reports/dashboard/2_who_is_at_risk.png)
@@ -110,6 +130,13 @@ Other scripts: `src/profile_raw.py` and `src/decision_options.py` (take `data/ra
 | `reports/` | Findings, figures, result tables, dashboard screenshots |
 | `docs/` | Project brief, decision log, A/B test plan |
 | `.github/workflows/` | The automated checks |
+
+## How I used AI
+
+I built this with Claude Code, an AI assistant that wrote the code. I chose the direction, questioned the results and decided
+what to keep. For example, I asked whether the biggest drop in the funnel was only large because that step lasts longer. It
+was, so the findings now also show the risk per week, which is three times higher before the first assignment.
+The [decision log](docs/decision_log.md) shows each choice I made, what I rejected, and why.
 
 ## Data and licence
 
