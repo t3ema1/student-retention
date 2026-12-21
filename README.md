@@ -6,14 +6,17 @@ This project asks when students drop out of online university courses, and wheth
 
 ## What I found
 
-Full write-up with charts: [reports/findings.md](reports/findings.md).
+The question: how many students leave, when do they leave, and can support staff reach them before they go?
 
-- 39.5% of the 29,496 students still enrolled after day 0 dropped out (11,642). 4,575 of them never withdrew formally. They went silent, so the official withdrawal figure misses them.
-- Two in three dropouts (7,751) had already handed in an assignment. Students keep leaving until about week 25.
-- A missed first assignment is the strongest early sign. 3,274 students were flagged, and 84% of them dropped out, against 29% of the others. It finds only 28% of future dropouts, and often late.
-- After 28 or more silent days, 75.3% of students are never seen again. So the weekly list takes only students seen in the last 14 days.
-- A simple rule picks 5% of each course run each week (missed the latest assignment first, then the fewest active days). It reaches 41% of future dropouts (4,227 of 10,274) while they are still active. A logistic regression gains only 1 to 3 points.
-- Contact data does not exist, so the list's effect is untested. An A/B test with 3,122 students (1,561 per group) could detect a cut in dropout from 49% to 44%. See [docs/ab_test_plan.md](docs/ab_test_plan.md).
+1. **Four in ten students drop out.** Of the 29,496 students who started a course, 11,642 (39.5%) did not finish.
+2. **Many leave without saying so.** 4,575 of them never withdrew formally. They just stopped taking part, so the official withdrawal figures miss them.
+3. **They leave all through the course, not only at the start.** Two in three dropouts (7,751) had already handed in at least one assignment, and students keep leaving until about week 25.
+4. **A missed first assignment is the clearest early warning.** Of the 3,274 students who missed it, 84% dropped out, against 29% of the others. But it catches only 28% of the students who later drop out, so it is not enough on its own.
+5. **A call has to come early.** A student who has been inactive for less than two weeks nearly always comes back (more than 9 in 10 do). After four weeks of inactivity, 75% never return.
+6. **So I built a weekly call list.** Each week it names the 5% of students with the strongest warning signs. It only picks from students who were active in the last 14 days, because of finding 5. The rule is simple: students who missed their latest assignment come first, then the least active.
+7. **The list finds four in ten future dropouts in time.** 10,274 students were enrolled in week 2 and later dropped out. 4,227 of them (41%) appeared on the list while they were still active.
+
+Full write-up with charts: [reports/findings.md](reports/findings.md).
 
 ## The dashboard
 
