@@ -7,7 +7,8 @@ signs come first.
 **The answer: 4 in 10 students who start do not finish, and a missed first assignment is the clearest warning.** 84% of
 the students who missed it dropped out, against 29% of the others. A weekly list of the 5% of students with the strongest
 warning signs names 41% of future dropouts while they can still be reached. I recommend contacting students in the week
-after a missed first assignment, and testing the calls on one intake before rolling them out.
+after a missed first assignment, and first trying the calls on one group of students to measure whether they work,
+before making them routine.
 
 📄 [Full findings](reports/findings.md) · 🧭 [Decision log](docs/decision_log.md) · 🧪 [A/B test plan](docs/ab_test_plan.md)
 
