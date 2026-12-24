@@ -21,7 +21,7 @@ Built with PostgreSQL, dbt, Python and Power BI.*
 
 ## What I found
 
-1. **Four in ten students drop out.** Of the 29,496 students who started a course, 11,642 (39.5%) did not finish.
+1. **Four in ten students drop out.** The data holds 32,593 enrolments. 3,097 of them left before the course began, so the analysis and the dashboard count the 29,496 who started. Of those, 11,642 (39.5%) did not finish.
 2. **Many leave without saying so.** 4,575 of them never withdrew formally. They just stopped taking part, so the official withdrawal figures miss them.
 3. **They leave all through the course, not only at the start.** Two in three dropouts (7,751) had already handed in at least one assignment, and students keep leaving until about week 25.
 4. **A missed first assignment is the clearest early warning.** Of the 3,274 students who missed it, 84% dropped out, against 29% of the others. But it catches only 28% of the students who later drop out, so it is not enough on its own.
