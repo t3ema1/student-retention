@@ -69,7 +69,9 @@ flowchart LR
 - **reporting:** a star schema (`rpt_dim_*` and `rpt_fct_*`) built for Power BI.
 - **Power BI:** a semantic model with 8 tables and 42 measures, and a 4-page report.
 
-Checks: `dbt build` runs 115 tests. They include custom tests that signals use only the past and that the contact list follows its rule. Two scripts check Power BI: `powerbi/check_model.py` compares the model with the database, and `powerbi/check_report.py` checks the report files against the model. GitHub Actions runs all of this on every push (see the badge above).
+In bronze, silver and gold terms: raw is bronze, staging and intermediate are silver, marts and reporting are gold.
+
+dbt builds the 23 SQL models in the right order, then runs 92 tests on them. The tests include custom tests that signals use only the past and that the contact list follows its rule. Two scripts check Power BI: `powerbi/check_model.py` compares the model with the database, and `powerbi/check_report.py` checks the report files against the model. GitHub Actions runs all of this on every push (see the badge above).
 
 ## Decisions
 
@@ -111,7 +113,7 @@ Then the same commands on both:
 ```
 python src/download_data.py        # downloads OULAD and checks its SHA256
 python src/load_raw.py             # creates the database if missing, loads schema raw
-python src/run_dbt.py build        # builds all models and runs the 115 tests
+python src/run_dbt.py build        # builds the 23 models and runs the 92 tests
 python src/group_effects.py        # needed for figure 4
 python src/list_size_options.py    # needed for figure 7
 python src/make_figures.py         # writes reports/figures
