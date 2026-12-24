@@ -57,21 +57,32 @@ Page 1, the overview, is at the top of this page.
 
 ## How it is built
 
+The data passes through six steps. Each step makes it a little more useful.
+
 ```mermaid
 flowchart LR
-    A[raw] --> B[staging] --> C[intermediate] --> D[marts] --> E[reporting] --> F[Power BI]
+    A[1. Store] --> B[2. Clean] --> C[3. Combine] --> D[4. Answer] --> E[5. Arrange] --> F[6. Show]
 ```
 
-- **raw:** the seven OULAD CSV files, loaded as text by `src/load_raw.py`.
-- **staging:** views that clean and type each table.
-- **intermediate:** one row per enrolment and per day of activity.
-- **marts:** funnel, retention, early signs, weekly signals and the weekly contact list.
-- **reporting:** a star schema (`rpt_dim_*` and `rpt_fct_*`) built for Power BI.
-- **Power BI:** a semantic model with 8 tables and 42 measures, and a 4-page report.
+| Step | What happens | Technical name |
+|---|---|---|
+| 1. Store | The seven published files are loaded into a database, unchanged | raw, in PostgreSQL |
+| 2. Clean | Each file is tidied: text becomes numbers, column names become clear | staging |
+| 3. Combine | The files are joined into one row per student, and one row per day a student was active | intermediate |
+| 4. Answer | Tables that answer the questions: how far students get, who is still there each week, who goes on the weekly list | marts |
+| 5. Arrange | The same answers, arranged so the dashboard can filter them by course and week | reporting, a star schema |
+| 6. Show | The four-page dashboard | Power BI, 8 tables and 42 measures |
 
-In bronze, silver and gold terms: raw is bronze, staging and intermediate are silver, marts and reporting are gold.
+Python loads the files in step 1. Steps 2 to 5 are written in SQL and run in order by dbt (23 models). In bronze, silver
+and gold terms: step 1 is bronze, steps 2 and 3 are silver, steps 4 and 5 are gold.
 
-dbt builds the 23 SQL models in the right order, then runs 92 tests on them. The tests include custom tests that signals use only the past and that the contact list follows its rule. Two scripts check Power BI: `powerbi/check_model.py` compares the model with the database, and `powerbi/check_report.py` checks the report files against the model. GitHub Actions runs all of this on every push (see the badge above).
+### How I know the numbers are right
+
+- **92 automatic tests** run after every build. For example: the number of students can never grow from one funnel step
+  to the next, and each week's list may only use what was known in that week.
+- **Two scripts check the dashboard**: `powerbi/check_model.py` compares the Power BI model with the database, and
+  `powerbi/check_report.py` checks that every chart points at a field that exists.
+- **GitHub rebuilds everything from zero on every change.** The green badge at the top means it passed.
 
 ## Decisions
 
