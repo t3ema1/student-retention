@@ -117,7 +117,6 @@ def groups() -> None:
         ("Most deprived fifth of areas  (vs least)", "deprivation: 0-20%"),
         ("Repeating the course  (vs first attempt)", "has_previous_attempt"),
         ("Disability declared  (vs not)", "has_disability"),
-        ("Each extra 30 credits studied", "credits_per_30"),
         ("Men  (vs women)", "gender: M"),
         ("Aged 35–55  (vs under 35)", "age_band: 35-55"),
     ]
