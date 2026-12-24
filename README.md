@@ -1,7 +1,7 @@
 # Student Retention and a Weekly Contact List
 
 **Which online students are about to drop out, and who should the support team call this week?** I used 32,593 course
-enrolments and 10.7 million click records from the Open University to find out when students leave and which warning
+enrolments and 10.7 million records of student activity on the course website, from the Open University, to find out when students leave and which warning
 signs come first.
 
 **The answer: 4 in 10 students who start do not finish, and a missed first assignment is the clearest warning.** 84% of
