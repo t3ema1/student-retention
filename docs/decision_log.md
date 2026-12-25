@@ -3,14 +3,18 @@
 Every definition that changes a number, with the options, the choice and the reason.
 Figures come from `src/decision_options.py`.
 
-## Settled by the data
+## Choices the data made for us
+
+These five choices were not judgement calls. Once I had looked at the data, only one option made sense. The sections
+after this one hold the choices that were judgement calls.
+
 | # | Choice | Reason |
 |---|---|---|
-| S1 | One row = one enrolment (student + course + run) | 3,538 students enrolled more than once, and each attempt can end differently |
-| S2 | Add up repeated click rows per student, page and day | The published paper describes daily summaries, but 2,195,960 rows repeat a student-page-day key. Tested in Phase 2: in 68% of repeated pairs the click counts differ, and most repeats are forum and quiz pages, so this does not look like a file loaded twice. No definition below uses click totals |
-| S3 | Ignore "banked" submissions when checking activity | 1,909 scores were carried over from an earlier attempt, so they are not new work |
-| S4 | An assignment counts as missed 7 days after its deadline | Allows for late work. Changed with `deadline_grace_days` in `dbt/dbt_project.yml` |
-| S5 | Early signs are compared only among students who had not withdrawn on the check day | Including students who had already left would make the sign look stronger than it is (58% against 31%, instead of 54% against 29%) |
+| S1 | Count enrolments, not people. One row = one student on one course run | 3,538 students enrolled more than once, and each attempt can end differently. Student 128510 withdrew from CCC-2014B and passed CCC-2014J, so they are two rows. This is why there are 32,593 enrolments but 28,785 students |
+| S2 | When a student has several click rows for the same page and day, add them up | The click file has 10,655,280 rows but only 8,459,320 different combinations of student, page and day, so 2,195,960 rows are repeats. Copies of the same row would show the same click count. Tested in Phase 2: in 68% of repeated pairs the counts differ, and most repeats are forum pages, which students open several times a day. So these are separate visits, and I add them up. The choice changes no result: every definition below counts active days, not clicks |
+| S3 | A score carried over from an earlier attempt ("banked") does not count as activity | 1,909 scores were carried over. The student did no new work for them, so they must not make the student look active |
+| S4 | An assignment counts as missed only 7 days after its deadline | Late work is common. In FFF-2014J, 113 students handed in the first assignment up to 7 days late. Without the 7 days, all of them would be flagged. Changed with `deadline_grace_days` in `dbt/dbt_project.yml` |
+| S5 | A warning sign is tested only on students who were still enrolled on the day it is checked | Students who had already withdrawn are all dropouts, and nobody can call them any more. Counting them makes the sign look stronger than it is: 58% against 31% for low early activity, instead of 54% against 29% |
 
 ## Decided (Phase 1)
 
