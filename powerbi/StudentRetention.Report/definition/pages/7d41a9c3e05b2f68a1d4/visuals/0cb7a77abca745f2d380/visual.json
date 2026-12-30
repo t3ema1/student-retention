@@ -3,9 +3,9 @@
   "name": "0cb7a77abca745f2d380",
   "position": {
     "x": 440,
-    "y": 496,
+    "y": 480,
     "z": 10000,
-    "height": 208,
+    "height": 224,
     "width": 816,
     "tabOrder": 10000
   },
@@ -146,7 +146,32 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Week of the course'"
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.0D"
+                }
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#666666'"
+                    }
+                  }
                 }
               }
             },
