@@ -7,10 +7,9 @@ signs come first.
 **The answer: 4 in 10 students who start do not finish, and a missed first assignment is the clearest warning.** 84% of
 the students who missed it dropped out, against 29% of the others. A weekly list of the 5% of students with the strongest
 warning signs names 41% of future dropouts while they can still be reached. I recommend contacting students in the week
-after a missed first assignment, and first trying the calls on one group of students to measure whether they work,
-before making them routine.
+after a missed first assignment.
 
-📄 [Full findings](reports/findings.md) · 🧭 [Decision log](docs/decision_log.md) · 🧪 [A/B test plan](docs/ab_test_plan.md)
+📄 [Full findings](reports/findings.md) · 🧭 [Decision log](docs/decision_log.md)
 
 ![checks](https://github.com/t3ema1/student-retention/actions/workflows/checks.yml/badge.svg)
 
@@ -38,7 +37,6 @@ Full write-up with charts: [reports/findings.md](reports/findings.md).
 | **Contact students in the week after a missed first assignment** | 84% of them drop out, against 29% of the others. It is the strongest early sign |
 | **Do not wait for silence** | After four inactive weeks, 75% of students never return |
 | **Give the support team the weekly list, sized to the calls it can make** | At 5% it is about 59 names a week per course run, and it names 41% of future dropouts while they are still active |
-| **Test the calls before rolling them out** | The data has no record of calls, so their effect is unknown. One October intake (3,122 students) is enough to detect a fall in dropout from 49% to 44% |
 
 ## The dashboard
 
@@ -87,7 +85,6 @@ and gold terms: step 1 is bronze, steps 2 and 3 are silver, steps 4 and 5 are go
 ## Decisions
 
 - [docs/decision_log.md](docs/decision_log.md) records each choice that changes a number, the options not chosen, and why.
-- [docs/ab_test_plan.md](docs/ab_test_plan.md) is the plan to test whether contacting listed students helps.
 
 ## Limits
 
@@ -132,7 +129,7 @@ python powerbi/check_model.py
 python powerbi/check_report.py
 ```
 
-Other scripts: `src/profile_raw.py` and `src/decision_options.py` (take `data/raw/oulad` as an argument) support the early decisions. `src/compare_list_options.py` and `src/ab_test_plan.py` produce the numbers in findings 7 and 8.
+Other scripts: `src/profile_raw.py` and `src/decision_options.py` (take `data/raw/oulad` as an argument) support the early decisions. `src/compare_list_options.py` produces the numbers in finding 7.
 
 ## Repository map
 
@@ -142,7 +139,7 @@ Other scripts: `src/profile_raw.py` and `src/decision_options.py` (take `data/ra
 | `dbt/` | dbt project: models, tests, analyses |
 | `powerbi/` | Power BI project (PBIP) and its two check scripts |
 | `reports/` | Findings, figures, result tables, dashboard screenshots |
-| `docs/` | Project brief, decision log, A/B test plan |
+| `docs/` | Project brief, decision log |
 | `.github/workflows/` | The automated checks |
 
 ## How I used AI
