@@ -57,14 +57,8 @@ Dropout runs from 20% (course AAA) to 48.5% (course CCC). The courses are anonym
 After allowing for course, region and the other factors, dropout is higher for students with no formal
 qualifications (+20 points), below A Level (+13) and from the most deprived areas (+13). These are links, not causes.
 
-| Check | Below A Level | No formal quals | Most deprived fifth | Disability | Repeating |
-|---|---|---|---|---|---|
-| Main result | +12.9 | +20.3 | +12.8 | +6.1 | +9.9 |
-| Without the 723 one-day withdrawals | +12.5 | +18.2 | +12.0 | +6.5 | +10.3 |
-| Formal withdrawals only | +7.4 | +15.5 | +6.2 | +7.0 | **+0.3** |
-
-The result for repeating students depends on the definition: they quit silently more often, but do not formally
-withdraw more often.
+One caution on repeating students: their higher dropout comes from quitting silently. They do not formally
+withdraw more often than first-time students.
 
 ## 5. A missed first assignment is the strongest early sign
 ![Early signs](figures/05_early_signs.png)
