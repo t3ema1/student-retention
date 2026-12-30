@@ -92,7 +92,7 @@ table 'Contact list'
 		lineageTag: 6f49b771-a9e3-589f-a200-4724051cc2c6
 
 	/// Looking back: how the chosen week's list turned out, and the whole-course share listed in time.
-	measure 'Key message: trust' = VAR n = [Names on list] RETURN IF(ISBLANK(n), "Pick one course run and one week at the top right.", "Of the " & FORMAT(n, "#,0") & " students on this week's list, " & FORMAT([Reachable dropouts], "#,0") & " (" & FORMAT([Share reachable], "0%") & ") dropped out later but could still be reached that week. " & FORMAT([Already gone], "#,0") & " had already gone for good and " & FORMAT([Stayed], "#,0") & " would have stayed anyway. Over the whole course, the list named " & FORMAT([Share of dropouts listed in time], "0%") & " of all dropouts while they were still active.")
+	measure 'Key message: trust' = VAR n = [Names on list] RETURN IF(ISBLANK(n), "Pick one course run and one week at the top right.", "Of the " & FORMAT(n, "#,0") & " students on this week's list, " & FORMAT([Reachable dropouts], "#,0") & " (" & FORMAT([Share reachable], "0%") & ") dropped out later but could still be reached that week. " & FORMAT([Already gone], "#,0") & " had already gone for good and " & FORMAT([Stayed], "#,0") & " would have stayed anyway. Over the whole course, the list named " & FORMAT([Share of dropouts listed in time], "0%") & " of the students who dropped out after week 2, while they were still active.")
 		displayFolder: 5 Key messages
 		lineageTag: 359a90ae-5b57-56d4-b4e4-6b69181be553
 
