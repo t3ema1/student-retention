@@ -17,17 +17,16 @@ Source: Kuzilek, Hlosta and Zdrahal (2017), https://doi.org/10.1038/sdata.2017.1
 3. How many students quit without formally withdrawing?
 4. Which early signs separate students who leave from students who stay?
 5. If the team can contact N students a week, who should they be?
-6. How large must an A/B test be to prove that the contact works?
 
 ## What this project cannot tell us
 - Why a student left. The data records behaviour, not reasons.
-- Whether contacting students works. No outreach is recorded, so we design a test instead.
+- Whether contacting students works. No outreach is recorded.
 - What happens today, or at other universities. This is one university in 2013-2014.
 
 ## Phases
 1. Set up, profile the data, agree definitions
 2. Load PostgreSQL; build and test the SQL models with dbt
 3. Funnel and retention analysis
-4. Weekly contact list and A/B test plan
+4. Weekly contact list
 5. Power BI dashboard
 6. README, automated checks, publish to GitHub

@@ -76,11 +76,11 @@ Two limits for anyone acting on this:
 
 # The weekly contact list
 
-Findings 6 to 8 turn the analysis into something a support team could use: a weekly list of students to contact.
-They use every week from 2 to 25 of all 22 course runs. Choices: decisions D5 to D8 in the
+Findings 6 and 7 turn the analysis into something a support team could use: a weekly list of students to contact.
+They use every week from 2 to 25 of all 22 course runs. Choices: decisions D5 to D7 in the
 [decision log](../docs/decision_log.md).
 
-One limit applies to all three. The data records no contacts, so it shows who is at risk. It cannot show whether
+One limit applies to both. The data records no contacts, so it shows who is at risk. It cannot show whether
 contacting them helps.
 
 ## 6. After four silent weeks, most students never come back
@@ -134,17 +134,3 @@ The rule was chosen because it is nearly as accurate, easy to explain to staff, 
 A bigger list finds more students but is less of a target list. A 10% list reaches 58% of future dropouts in
 time, yet over the whole course it contacts 64% of all students. Script:
 [list_size_options.py](../src/list_size_options.py).
-
-## 8. A test with about 3,100 students would show whether contacting helps
-Without any contact, 49% of listed students drop out. A random half would be contacted and the other half would
-not. To detect a cut from 49% to 44%, the test needs 1,561 students in each group.
-
-| Smallest cut the test can detect | Students needed |
-|---|---|
-| 10 points | 772 |
-| **5 points** | **3,122** |
-| 3 points | 8,698 |
-| 2 points | 19,588 |
-
-One October intake is enough: the October 2014 courses listed 4,237 students. Plan:
-[ab_test_plan.md](../docs/ab_test_plan.md). Script: [ab_test_plan.py](../src/ab_test_plan.py).

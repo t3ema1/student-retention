@@ -82,18 +82,9 @@ Figures come from `src/list_size_options.py`, over all 22 course runs, weeks 2 t
 Limit: the right size depends on how many contacts the team can make, which the data does not show. The size is
 one setting, `list_share` in `dbt/dbt_project.yml`.
 
-### D8. What is the smallest improvement the A/B test must be able to detect?
-**Choice: 5 percentage points, a cut in dropout among listed students from 49% to 44%. This needs 3,122 students.**
-Not chosen: 10 points (772 students), 3 points (8,698) or 2 points (19,588).
-Reason: one October intake supplies enough students (4,237 were listed in October 2014). A test sized for 10
-points would probably miss a real effect of 4 or 5 points, and a useful programme could be dropped. Proving a
-2-point effect would take nearly three years.
-Settings: two equal groups, 5% significance, 80% power. Figures come from `src/ab_test_plan.py`; the plan is in
-`docs/ab_test_plan.md`.
-
 ## Decided (Phase 5)
 
-### D9. Who is the dashboard for, and which pages does it have?
+### D8. Who is the dashboard for, and which pages does it have?
 **Choice: four pages for the head of student support. 1. Overview. 2. Who is at risk. 3. The weekly contact list. 4. Does the list work.**
 Not chosen: a management view only (funnel, retention, groups), or a working tool only (the weekly list).
 Reason: the pages tell the whole story, from the problem to the action. The management pages alone would
